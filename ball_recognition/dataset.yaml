@@ -1,0 +1,5 @@
+train: C:\Users\icadmin\dev\ball_recognition\input_files
+val: C:\Users\icadmin\dev\ball_recognition\input_files
+nc: 1
+names:
+- basketball

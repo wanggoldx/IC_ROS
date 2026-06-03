@@ -1,0 +1,57 @@
+@echo off
+conda create -n ball_recognition python=3.10 -y
+conda activate ball_recognition
+
+echo Check if Nvidia installed available
+wmic path win32_pnpentity where deviceid like '%PCI%' get name | findstr nvidia
+ 
+1) Nvidia 12.4 (compatible with pytorch)
+	https://developer.nvidia.com/cuda-12-2-0-download-archive
+	cuda_12.4.1_551.78_windows.exe
+	conda install nvidia::cuda-toolkit -y
+	pip3 install cuda-python --no-input
+
+2) Pytorch:
+	conda install pytorch torchvision pytorch-cuda=12.4 -c pytorch -c nvidia -y
+
+3) Tensor RT
+	https://docs.nvidia.com/deeplearning/tensorrt/install-guide/index.html
+	https://developer.nvidia.com/tensorrt
+
+
+	Windows
+		TensorRT 10.4 GA
+			Windows 10, 11, Server 2019, Server 2022
+			CUDA 12.0 to 12.6 ZIP Package
+		C:\Program Files\TensorRT-10.4.0.26
+
+		add to path:
+		C:\Program Files\TensorRT-10.4.0.26\lib
+
+		Install:
+		cd "C:\Program Files\TensorRT-10.4.0.26\python\"
+		pip install tensorrt_dispatch-10.4.0-cp310-none-win_amd64.whl
+		pip install tensorrt_lean-10.4.0-cp310-none-win_amd64.whl
+		pip install tensorrt-10.4.0-cp310-none-win_amd64.whl
+
+
+
+	Jetson:
+		JetPack 4.6.1 includes TensorRT 8.2.1
+			import tensorrt as trt; print(trt.__version__)
+			8.2.1.8
+
+
+4) Yolo
+	conda install -c conda-forge ultralytics
+
+5) suggestion to install all together:
+	conda install -c pytorch -c nvidia -c conda-forge pytorch torchvision pytorch-cuda=12.4 ultralytics
+
+
+
+#################################
+# TRY YOLO
+#################################
+conda install conda-forge::pycuda
+https://docs.ultralytics.com/modes/train/#train-settings
