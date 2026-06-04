@@ -329,14 +329,3 @@ Annotation format (normalized coordinates):
 | YOLOv5s | 160x160 | ~45 FPS | 0.85 |
 | YOLO11s | 256x256 | ~30 FPS | 0.92 |
 
-## License
-
-[Add your license here]
-
-## Contributing
-
-[Add contributing guidelines here]
-
-## Contact
-
-[Add contact information here]
